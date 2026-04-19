@@ -72,11 +72,13 @@ class CommentViewModel : BaseViewModel() {
         }
     }
 
+
     private fun refreshComments() {
         viewModelScope.launch {
+            // 通知 Pager 刷新数据
+            // 具体实现取决于你的 CommentDataSource
         }
     }
-
     fun clearSendResult() {
         _sendCommentResult.value = BiliResponse.Wait
     }

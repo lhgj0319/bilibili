@@ -47,7 +47,10 @@ import top.suzhelan.bili.shared.navigation.currentOrThrow
 
 
 @Composable
-fun CommentCard(comment: Comment) {
+fun CommentCard(
+    comment: Comment,
+    onReplyClick: (Comment) -> Unit = {}
+) {
     val navigation = LocalNavigation.currentOrThrow
     //构成 头像,头像框背景
     //昵称 等级 评论背景
@@ -122,9 +125,10 @@ fun CommentCard(comment: Comment) {
             }
         )
 
-        //信息行
         InfoLineRow(
-            comment = comment, modifier = Modifier
+            comment = comment,
+            onReplyClick = { onReplyClick(comment) },
+            modifier = Modifier
                 .fillMaxWidth()
                 .padding(end = 8.dp)
                 .constrainAs(infoLine) {
@@ -169,6 +173,7 @@ private fun Avatar(member: Comment.Member, modifier: Modifier) =
 @Composable
 private fun InfoLineRow(
     comment: Comment,
+    onReplyClick: () -> Unit,
     modifier: Modifier
 ) {
     val action = comment.action
@@ -191,6 +196,7 @@ private fun InfoLineRow(
             text = " 回复",
             color = TextColor,
             fontSize = 12.sp,
+            modifier = Modifier.clickable(onClick = onReplyClick)
         )
         Spacer(modifier = Modifier.weight(1f))
 
